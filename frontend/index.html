@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedAudit-Agent Demo</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script src="./src/demo-case.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="mark">MA</span>
+          <div>
+            <strong>MedAudit-Agent</strong>
+            <small>MiMo 医疗票据审核系统</small>
+          </div>
+        </div>
+        <nav>
+          <a class="active">审核控制台</a>
+          <a>材料队列</a>
+          <a>规则库</a>
+          <a>证据链</a>
+          <a>评估指标</a>
+        </nav>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Xiaomi MiMo Orbit 申请作品</p>
+            <h1>多模态医疗票据与保险理赔智能审核</h1>
+          </div>
+          <button class="primary">生成评审报告</button>
+        </header>
+
+        <section class="kpis">
+          <article>
+            <span>Agent 步骤</span>
+            <strong>6</strong>
+            <small>清洗 / 抽取 / 对比 / 审计 / 证据 / 报告</small>
+          </article>
+          <article>
+            <span>单案 Token 需求</span>
+            <strong>18k-120k</strong>
+            <small>取决于材料页数和 OCR 备选结果</small>
+          </article>
+          <article>
+            <span>风险等级</span>
+            <strong class="risk">High</strong>
+            <small>金额差异触发人工复核</small>
+          </article>
+          <article>
+            <span>证据粒度</span>
+            <strong>字段级</strong>
+            <small>结论绑定来源、规则和原始片段</small>
+          </article>
+        </section>
+
+        <section class="grid">
+          <article class="panel upload">
+            <div class="panel-title">
+              <h2>材料输入</h2>
+              <span>PDF / 图片 / OCR JSON</span>
+            </div>
+            <div class="dropzone">
+              <strong>脱敏门诊发票 + 费用明细</strong>
+              <p>已加载样例：眼科检查费用，包含 OCR 金额冲突和明细不平衡。</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <h2>多 OCR 对比</h2>
+              <span>语义一致性</span>
+            </div>
+            <table>
+              <thead>
+                <tr><th>字段</th><th>OCR A</th><th>OCR B</th><th>判断</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>合计</td><td>2.394.01</td><td>2,394.01</td><td class="ok">格式等价</td></tr>
+                <tr><td>个人总负担</td><td>3,261.91</td><td>3,251.91</td><td class="bad">金额冲突</td></tr>
+                <tr><td>检查费</td><td>236.00</td><td>明细合计 236.00</td><td class="ok">语义一致</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <h2>Agent 流程</h2>
+              <span>MiMo 多轮推理</span>
+            </div>
+            <ol class="timeline">
+              <li><b>OCR-Cleaner</b><span>修正金额分隔符和字段别名</span></li>
+              <li><b>Structure-Extractor</b><span>输出统一 Claim JSON</span></li>
+              <li><b>Consistency-Checker</b><span>识别语义一致与实质差异</span></li>
+              <li><b>Rule-Audit</b><span>执行金额、完整性、重复收费规则</span></li>
+              <li><b>Evidence-Trace</b><span>生成可追溯证据链</span></li>
+              <li><b>Report-Writer</b><span>输出审核报告和复核建议</span></li>
+            </ol>
+          </article>
+
+          <article class="panel report">
+            <div class="panel-title">
+              <h2>审核结论</h2>
+              <span>可解释报告</span>
+            </div>
+            <div class="alert">高风险：个人总负担金额在两个 OCR 结果中相差 10 元。</div>
+            <p>系统建议进入人工复核队列，并优先核对原始票据金额区域、医保结算单和理赔申请表。</p>
+            <ul>
+              <li>规则依据：同一票据关键金额字段应保持一致。</li>
+              <li>证据 1：OCR A 识别为 3,261.91。</li>
+              <li>证据 2：OCR B 识别为 3,251.91。</li>
+              <li>影响：可能改变理赔支付金额。</li>
+            </ul>
+          </article>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

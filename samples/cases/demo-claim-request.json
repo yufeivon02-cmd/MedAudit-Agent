@@ -1,0 +1,17 @@
+{
+  "case_id": "demo-claim-001",
+  "document_type": "outpatient_invoice",
+  "ocr_sources": [
+    {
+      "provider": "paddleocr",
+      "confidence": 0.91,
+      "text": "医院：脱敏眼科医院\n姓名：张三\n发票号：INV20260430001\n就诊日期：2026-04-30\n科室：眼科\n合计：236.00\n个人总负担：3,261.91\n眼压检查 8.00\n眼压检查-非接触眼压计法加收 8.00\n泪膜破裂时间测定 15.00"
+    },
+    {
+      "provider": "mimo_vision",
+      "confidence": 0.88,
+      "text": "医疗机构名称：脱敏眼科医院\n患者：张三\n票据号码：INV20260430001\n日期：2026年4月30日\n金额合计：236.00\n个人总负担：3,251.91\n检查费：236.00"
+    }
+  ],
+  "policy_context": "商业医疗险门诊理赔初审。关键金额字段冲突应进入人工复核。"
+}

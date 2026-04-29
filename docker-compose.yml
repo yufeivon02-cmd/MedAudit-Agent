@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: ./backend
+    container_name: medaudit-api
+    env_file:
+      - ./config/mimo.example.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./samples:/app/samples:ro
+      - ./storage:/app/storage
+
+  web:
+    build:
+      context: ./frontend
+    container_name: medaudit-web
+    ports:
+      - "5173:80"
+    depends_on:
+      - api

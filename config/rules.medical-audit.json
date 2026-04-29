@@ -1,0 +1,29 @@
+{
+  "version": "2026.04",
+  "rules": [
+    {
+      "rule_id": "amount_sum_check",
+      "name": "费用明细合计校验",
+      "description": "费用明细项目金额之和应等于票据总金额。",
+      "risk_level": "high"
+    },
+    {
+      "rule_id": "required_field_check",
+      "name": "关键字段完整性校验",
+      "description": "医院、票据号码、就诊日期和总金额缺失时进入人工复核。",
+      "risk_level": "medium"
+    },
+    {
+      "rule_id": "duplicate_charge_check",
+      "name": "疑似重复收费校验",
+      "description": "同名同金额项目重复出现时，结合病历和检查报告复核。",
+      "risk_level": "medium"
+    },
+    {
+      "rule_id": "multi_ocr_amount_conflict",
+      "name": "多 OCR 关键金额冲突",
+      "description": "不同 OCR 或视觉模型对关键金额字段识别结果不一致时，标记高风险。",
+      "risk_level": "high"
+    }
+  ]
+}
