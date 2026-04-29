@@ -2,6 +2,18 @@
 
 MedAudit-Agent 是一个基于 Xiaomi MiMo 的多模态医疗票据与保险理赔智能审核系统原型。它不是单点 OCR Demo，而是一个面向严肃审核场景的企业级 Agent 工作流：多源 OCR 清洗、结构化抽取、金额与字段一致性校验、规则审计、证据链生成和可解释审核报告。
 
+## 平台截图
+
+![MedAudit-Agent 审核控制台](docs/assets/screenshots/01-audit-dashboard.png)
+
+![多 OCR 结果对比界面](docs/assets/screenshots/02-ocr-comparison.png)
+
+![多 Agent 审核流程界面](docs/assets/screenshots/03-agent-workflow.png)
+
+![证据链与审核报告界面](docs/assets/screenshots/04-evidence-report.png)
+
+![风险复核工作台界面](docs/assets/screenshots/05-risk-review.png)
+
 本仓库用于申请 Xiaomi MiMo Orbit Token 创造者激励计划，重点展示：
 
 - MiMo 长上下文处理：一次理赔材料可包含发票、费用明细、医保结算单、处方和病历摘要。
